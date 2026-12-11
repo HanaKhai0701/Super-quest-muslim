@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172554">
+<title>Super Quest: Kingdom of Knowledge</title>
+<style>
+:root{--ink:#172554;--sky:#78d8ff;--cream:#fff7d6;--gold:#ffca3a;--green:#37b24d;--pink:#ff70a6;--blue:#3485ff}
+*{box-sizing:border-box}html{min-height:100%;background:#78d8ff}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(#79dfff 0%,#c7f4ff 58%,#8ddc78 58%,#5bb85d 100%);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.shell{width:min(980px,100%);margin:auto;padding:14px 14px 32px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{font-weight:1000;font-size:clamp(18px,4vw,28px);text-shadow:2px 2px #fff}
+.pill{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:7px 12px;font-weight:900;box-shadow:0 3px 0 #172554}
+.hero{margin:16px 0;background:linear-gradient(135deg,#fff9dc,#ffe68b);border:4px solid var(--ink);border-radius:22px;padding:clamp(16px,4vw,28px);box-shadow:0 7px 0 #172554;text-align:center}
+h1{font-size:clamp(28px,7vw,52px);line-height:1.05;margin:8px 0;color:#e34d32;text-shadow:3px 3px #fff}
+h2{margin:5px 0 12px;font-size:clamp(21px,5vw,30px)}h3{margin:4px 0 8px}
+.subtitle{font-weight:800;font-size:clamp(14px,3.5vw,18px)}
+.mascot{font-size:clamp(48px,12vw,86px);filter:drop-shadow(3px 4px 0 #fff);margin:4px}
+.panel{background:#fff;border:4px solid var(--ink);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 5px 0 #172554}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+label{display:block;font-weight:900;margin:8px 0 5px}
+input{width:100%;padding:13px;border:3px solid var(--ink);border-radius:12px;background:#fff;font-weight:700}
+.btn{background:var(--gold);border:3px solid var(--ink);border-radius:14px;padding:12px 16px;font-weight:1000;color:var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.blue{background:#80c5ff}.btn.green{background:#8be28b}.btn.pink{background:#ffafd0}.btn.dark{background:#dce8ff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.characters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.char{border:3px solid var(--ink);border-radius:14px;background:#eff8ff;padding:10px 4px;font-size:28px;text-align:center;font-weight:900}
+.char small{display:block;font-size:11px}.char.selected{background:#ffe68b;outline:4px solid #ff9f1c}
+.worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.world{border:4px solid var(--ink);border-radius:17px;padding:12px;background:#fff;box-shadow:0 4px 0 var(--ink)}
+.world .emoji{font-size:38px}.world p{margin:5px 0;font-size:13px;font-weight:700}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+.level{padding:11px 4px;border:3px solid var(--ink);border-radius:12px;background:#e8f2ff;font-weight:900;min-height:76px}
+.level.locked{filter:grayscale(1);opacity:.55}.level.done{background:#c5f5b8}.level .stars{display:block;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#eaf6ff;border:2px solid var(--ink);border-radius:12px;text-align:center;padding:8px;font-weight:900}.stat b{display:block;font-size:22px}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.badge{border:2px solid var(--ink);border-radius:12px;padding:8px 4px;text-align:center;background:#f2f5f8;font-weight:900;font-size:12px;min-height:82px}
+.badge .medal{font-size:28px;display:block}.badge.earned{background:#fff0a8}.badge.locked{opacity:.5;filter:grayscale(1)}
+.hidden{display:none!important}
+.progress{height:14px;background:#e4eaf2;border:2px solid var(--ink);border-radius:99px;overflow:hidden;margin:9px 0}.bar{height:100%;width:0;background:#49bd5c;transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;gap:8px;font-weight:900;font-size:13px}
+.question{font-size:clamp(20px,5vw,27px);font-weight:1000;line-height:1.25;margin:18px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{background:#edf5ff;border:3px solid var(--ink);border-radius:14px;padding:14px 10px;font-weight:900;min-height:60px;text-align:left}
+.answer.correct{background:#a7f0a0;border-color:#16833a}.answer.wrong{background:#ffc2c2;border-color:#c92a2a}
+.answer:disabled{cursor:default;opacity:1}
+.feedback{margin-top:14px;padding:12px;border:3px solid var(--ink);border-radius:13px;background:#fff3bf;font-weight:800}
+.footer{font-size:12px;text-align:center;font-weight:700;padding:15px}
+.spark{animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.confetti{font-size:30px;letter-spacing:5px}
+@media(max-width:560px){.shell{padding:10px 10px 24px}.worlds{grid-template-columns:1fr}.characters{grid-template-columns:repeat(4,1fr)}.char{font-size:23px;padding:8px 2px}.answers{grid-template-columns:1fr}.answer{min-height:54px;padding:12px}.badges{grid-template-columns:repeat(3,1fr)}.levels{gap:6px}.level{font-size:12px;min-height:70px;padding:8px 2px}.panel{padding:13px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <div class="top"><div class="brand">⭐ SUPER QUEST</div><div class="pill" id="playerPill">Player: Guest</div><div class="pill" id="scorePill">🪙 0 points</div></div>
+ <section id="welcome" class="hero">
+  <div class="mascot spark">🧑‍🚀</div><h1>SUPER QUEST</h1><div class="subtitle">THE KINGDOM OF KNOWLEDGE</div>
+  <p>Explore colourful worlds, answer questions, collect badges and defeat the Knowledge Guardian!</p>
+  <div class="panel" style="text-align:left">
+   <label for="playerName">What's your name, adventurer?</label><input id="playerName" maxlength="18" placeholder="Enter your name">
+   <label>Choose your hero</label><div class="characters" id="characterChoices">
+    <button class="char selected" data-char="🧑‍🚀">🧑‍🚀<small>Nova</small></button><button class="char" data-char="🦊">🦊<small>Foxy</small></button><button class="char" data-char="🐸">🐸<small>Hopper</small></button><button class="char" data-char="🐼">🐼<small>Panda</small></button>
+   </div>
+   <div class="row" style="margin-top:14px"><button class="btn green" id="startBtn">Start Adventure!</button><button class="btn dark" id="continueBtn">Continue Saved Game</button></div>
+   <p style="font-size:12px">Your progress is saved on this device and browser.</p>
+  </div>
+ </section>
+ <section id="map" class="hidden">
+  <div class="hero"><div class="mascot" id="heroFace">🧑‍🚀</div><h2 id="hello">Welcome, adventurer!</h2><p class="subtitle">Choose a world and tap an unlocked portal.</p>
+   <div class="stats"><div class="stat"><b id="mapPoints">0</b>Points</div><div class="stat"><b id="mapStars">0</b>Stars</div><div class="stat"><b id="mapBadges">0/12</b>Badges</div></div>
+  </div>
+  <div class="worlds" id="worldList"></div>
+  <div id="bossPortal" class="panel hidden" style="text-align:center;background:#ffe3e3"><h2>🐲 Final Boss Portal Unlocked!</h2><p>You have earned all 12 level badges. Take on the Guardian's 8 exclusive questions!</p><button class="btn pink" id="openBoss">Enter Final Boss</button></div>\n  <div class="panel"><div class="row"><h2>🏅 Badge Collection</h2><button class="btn dark" id="changePlayer">Change player</button></div><p>Earn a badge by completing each level. Grey badges are still waiting to be won!</p><div class="badges" id="badgeList"></div></div>
+  <div class="panel"><div class="row"><button class="btn pink" id="restartBtn">Restart from zero</button><button class="btn dark" id="soundBtn">🔊 Sound: On</button></div></div>
+ </section>
+ <section id="game" class="hidden">
+  <div class="panel">
+   <div class="row"><button class="btn dark" id="backMap">← Map</button><div style="text-align:right;font-weight:1000" id="levelTitle">World 1 · Level 1</div></div>
+   <div class="qmeta"><span id="qCount">Question 1/4</span><span id="qDifficulty">⭐ Easy</span><span id="qPoints">🪙 0</span></div>
+   <div class="progress"><div class="bar" id="progressBar"></div></div>
+   <div class="question" id="questionText"></div><div class="answers" id="answerList"></div>
+   <div id="feedback" class="feedback hidden"></div>
+   <button id="nextBtn" class="btn green hidden" style="width:100%;margin-top:14px">Next question →</button>
+  </div>
+ </section>
+ <section id="result" class="hero hidden">
+  <div class="confetti">🎉 ⭐ 🏆 ⭐ 🎉</div><div class="mascot" id="resultFace">🧑‍🚀</div><h1 id="resultTitle">Level complete!</h1><p id="resultText"></p>
+  <div class="panel"><h2 id="resultBadge">🏅 Badge earned!</h2><div class="stats"><div class="stat"><b id="earnedPoints">0</b>Points</div><div class="stat"><b id="earnedStars">0</b>Stars</div><div class="stat"><b id="earnedCorrect">0/4</b>Correct</div></div></div>
+  <div class="row"><button class="btn green" id="resultMap">Back to map</button><button class="btn blue" id="retryBtn">Retry level</button></div>
+ </section>
+ <section id="bossIntro" class="hero hidden">
+  <div class="mascot">🐲</div><h1>FINAL BOSS!</h1><h2>The Knowledge Guardian</h2><p>You have collected all 12 level badges. Now face 8 exclusive challenge questions. These questions do not appear in normal levels!</p><button class="btn green" id="bossStart">Challenge the Guardian!</button>
+ </section>
+ <section id="victory" class="hero hidden">
+  <div class="confetti">🏆 🌟 🎊 🌟 🏆</div><div class="mascot">👑</div><h1>YOU DID IT!</h1><h2>Knowledge Champion!</h2><p id="victoryText"></p><div class="panel"><h2>🏆 Champion Reward</h2><p>You've completed the Kingdom of Knowledge and defeated the Guardian!</p><div style="font-size:44px">👑 🏅 ⭐</div></div><button class="btn green" id="victoryMap">Return to your kingdom</button>
+ </section>
+ <div class="footer">Super Quest · Original game artwork · Made for curious young adventurers</div>
+</div>
+<script>
+const worlds=[
+ {name:"Islamic Kingdom",icon:"🕌",desc:"Fiqh · Sirah · Akhlaq · Surah · Rukuns · Solat",badge:"Crescent Champion",emoji:"🌙"},
+ {name:"Creature Quest",icon:"🐾",desc:"Pokémon · Minecraft · Super Mario trivia",badge:"Creature Explorer",emoji:"🐾"},
+ {name:"Nature Planet",icon:"🌳",desc:"Animals · Plants · Earth · Science",badge:"Nature Guardian",emoji:"🌿"},
+ {name:"Kindness Kingdom",icon:"💖",desc:"Good manners · Kindness · Everyday choices",badge:"Kindness Hero",emoji:"💗"}
+];
+// Each world has 13 unique questions: 3 levels (4,4,5 questions).
+const bank=[
+// Islamic Kingdom (13)
+{w:0,d:0,q:"How many times a day do Muslims perform the obligatory Solat?",a:["Three","Five","Seven","Ten"],c:1,e:"Muslims perform five obligatory Solat each day."},
+{w:0,d:0,q:"What is the name of the holy book revealed to Prophet Muhammad (peace be upon him)?",a:["Taurat","Zabur","Al-Quran","Injil"],c:2,e:"The Al-Quran was revealed to Prophet Muhammad (peace be upon him)."},
+{w:0,d:0,q:"Which direction do Muslims face when performing Solat?",a:["Towards the Kaabah","Towards the moon","Towards the sea","Any direction"],c:0,e:"Muslims face the Kaabah in Makkah, called the Qiblah."},
+{w:0,d:0,q:"What do Muslims say before starting to eat?",a:["Alhamdulillah","Bismillah","SubhanAllah","Astaghfirullah"],c:1,e:"Bismillah means 'In the name of Allah'."},
+{w:0,d:1,q:"What is the first pillar of Islam?",a:["Zakat","Hajj","Shahadah","Sawm"],c:2,e:"Shahadah is the declaration of faith and the first pillar of Islam."},
+{w:0,d:1,q:"Which angel brought revelations from Allah to the Prophets?",a:["Mikail","Israfil","Jibril","Izrail"],c:2,e:"Angel Jibril brought revelations from Allah."},
+{w:0,d:1,q:"What is the month in which Muslims fast from dawn to sunset?",a:["Muharram","Ramadan","Syawal","Rejab"],c:1,e:"Muslims fast during the month of Ramadan."},
+{w:0,d:1,q:"Which Prophet built the Kaabah with his son Nabi Ismail?",a:["Nabi Musa","Nabi Ibrahim","Nabi Nuh","Nabi Yusuf"],c:1,e:"Nabi Ibrahim and Nabi Ismail (peace be upon them) built the Kaabah."},
+{w:0,d:2,q:"How many rakaat are there in the obligatory Fajr Solat?",a:["2","3","4","5"],c:0,e:"Fajr has two rakaat."},
+{w:0,d:2,q:"Which Surah is recited in every rakaat of Solat?",a:["Al-Falaq","Al-Ikhlas","Al-Fatihah","An-Nas"],c:2,e:"Surah Al-Fatihah is recited in every rakaat."},
+{w:0,d:2,q:"What does 'Amanah' mean in akhlaq?",a:["Being trustworthy","Being boastful","Being careless","Being greedy"],c:0,e:"Amanah means being trustworthy and fulfilling responsibilities."},
+{w:0,d:2,q:"Which prayer is performed after sunset?",a:["Subuh","Zohor","Asar","Maghrib"],c:3,e:"Maghrib is performed after sunset."},
+{w:0,d:2,q:"What is Zakat?",a:["A daily greeting","Giving a required portion of wealth to those eligible","A type of food","A night prayer"],c:1,e:"Zakat is an obligatory act of giving to eligible recipients."},
+// Creature Quest (13)
+{w:1,d:0,q:"What type of creature is Pikachu?",a:["Water","Electric","Fire","Grass"],c:1,e:"Pikachu is an Electric-type Pokémon."},
+{w:1,d:0,q:"In Minecraft, which block is commonly used to make a crafting table?",a:["Wooden planks","Sand","Glass","Wool"],c:0,e:"Four wooden planks can be crafted into a crafting table."},
+{w:1,d:0,q:"What is the name of Mario's brother?",a:["Wario","Yoshi","Luigi","Toad"],c:2,e:"Luigi is Mario's younger brother."},
+{w:1,d:0,q:"Which Pokémon is known for carrying a shell on its back?",a:["Bulbasaur","Squirtle","Psyduck","Jigglypuff"],c:1,e:"Squirtle is a Water-type Pokémon with a shell."},
+{w:1,d:1,q:"In Minecraft, which creature is famous for silently approaching and exploding?",a:["Creeper","Cow","Sheep","Villager"],c:0,e:"Creepers are known for exploding near players."},
+{w:1,d:1,q:"What is the name of Mario's dinosaur friend?",a:["Toad","Yoshi","Bowser","Donkey Kong"],c:1,e:"Yoshi is Mario's friendly dinosaur companion."},
+{w:1,d:1,q:"Which Pokémon evolves from Charmander?",a:["Squirtle","Bulbasaur","Charmeleon","Pidgey"],c:2,e:"Charmander evolves into Charmeleon."},
+{w:1,d:1,q:"In Minecraft, what do you usually need to make a torch?",a:["Coal or charcoal and a stick","A diamond and water","Sand and wool","A bucket and seed"],c:0,e:"A torch is crafted using coal or charcoal and a stick."},
+{w:1,d:2,q:"Which of these is a Grass-type Pokémon?",a:["Pikachu","Bulbasaur","Charmander","Psyduck"],c:1,e:"Bulbasaur is a Grass/Poison-type Pokémon."},
+{w:1,d:2,q:"In Minecraft, what material is needed to make a basic iron pickaxe?",a:["Iron ingots and sticks","Gold nuggets and string","Stone and feathers","Diamond blocks and wool"],c:0,e:"An iron pickaxe is crafted with three iron ingots and two sticks."},
+{w:1,d:2,q:"Which item makes Mario temporarily invincible in many games?",a:["Super Star","Green shell","Mushroom house","Coin bag"],c:0,e:"The Super Star gives Mario temporary invincibility."},
+{w:1,d:2,q:"Which Pokémon is famous for singing and making others fall asleep?",a:["Jigglypuff","Onix","Meowth","Machop"],c:0,e:"Jigglypuff sings a lullaby that can make others sleepy."},
+{w:1,d:2,q:"In Minecraft, what is the main purpose of a bed?",a:["To fly","To set a respawn point and skip the night","To make tools","To grow trees"],c:1,e:"Sleeping in a bed sets a respawn point and skips the night when possible."},
+// Nature Planet (13)
+{w:2,d:0,q:"Which part of a plant takes in water from the soil?",a:["Flower","Roots","Fruit","Petal"],c:1,e:"Roots absorb water and nutrients from the soil."},
+{w:2,d:0,q:"Which animal is known as the largest land animal?",a:["Giraffe","Elephant","Tiger","Horse"],c:1,e:"The African elephant is the largest living land animal."},
+{w:2,d:0,q:"What do bees collect from flowers to help make honey?",a:["Pebbles","Nectar","Leaves","Sand"],c:1,e:"Bees collect nectar from flowers."},
+{w:2,d:0,q:"Which planet do we live on?",a:["Mars","Venus","Earth","Jupiter"],c:2,e:"We live on planet Earth."},
+{w:2,d:1,q:"What do green plants use sunlight to help make?",a:["Their own food","Plastic","Rocks","Clouds"],c:0,e:"Plants use sunlight in photosynthesis to make food."},
+{w:2,d:1,q:"Which of these animals is a mammal that lays eggs?",a:["Dolphin","Platypus","Cat","Lion"],c:1,e:"The platypus is a mammal that lays eggs."},
+{w:2,d:1,q:"What causes day and night on Earth?",a:["The Moon changing shape","Earth spinning on its axis","The Sun going to sleep","Clouds moving"],c:1,e:"Earth's rotation causes day and night."},
+{w:2,d:1,q:"Which material can usually be recycled into new paper?",a:["Used newspapers","Food scraps","Dirty water","Broken glass only"],c:0,e:"Clean paper and newspapers can be recycled into new paper products."},
+{w:2,d:2,q:"What is the process called when water vapour cools and forms tiny droplets in clouds?",a:["Evaporation","Condensation","Melting","Freezing"],c:1,e:"Condensation changes water vapour into tiny liquid droplets."},
+{w:2,d:2,q:"Which animal is an amphibian?",a:["Frog","Eagle","Shark","Butterfly"],c:0,e:"Frogs are amphibians and can live in water and on land."},
+{w:2,d:2,q:"What is the name for an animal that eats both plants and other animals?",a:["Herbivore","Carnivore","Omnivore","Producer"],c:2,e:"An omnivore eats both plants and other animals."},
+{w:2,d:2,q:"Which gas do humans breathe in to help their bodies release energy from food?",a:["Oxygen","Carbon dioxide","Helium","Hydrogen"],c:0,e:"Our bodies use oxygen during cellular respiration."},
+{w:2,d:2,q:"Why should we avoid throwing rubbish into rivers and seas?",a:["It makes water sparkle","It can harm wildlife and pollute the water","It helps fish build homes","It makes rain"],c:1,e:"Rubbish can injure animals and pollute their habitats."},
+// Kindness Kingdom (13)
+{w:3,d:0,q:"You see a classmate sitting alone and looking sad. What is a kind thing to do?",a:["Laugh at them","Invite them to join you","Ignore them","Take their things"],c:1,e:"A friendly invitation can help someone feel included."},
+{w:3,d:0,q:"You accidentally bump into someone. What should you say?",a:["Move!","Nothing","I'm sorry","It's your fault"],c:2,e:"Apologising shows that you care about the other person's feelings."},
+{w:3,d:0,q:"Your friend shares their snacks with you. What should you say?",a:["Thank you","Give me more","Whatever","Hurry up"],c:0,e:"Saying thank you shows gratitude."},
+{w:3,d:0,q:"You find a pencil case that does not belong to you. What should you do?",a:["Keep it","Hide it","Give it to a teacher","Throw it away"],c:2,e:"Handing it to a teacher helps return it to its owner."},
+{w:3,d:1,q:"A friend makes a mistake during a game. What is the kindest response?",a:["Make fun of them","Encourage them to try again","Refuse to play","Blame them"],c:1,e:"Encouragement helps friends learn and feel supported."},
+{w:3,d:1,q:"Someone is being teased. What is a safe and helpful action?",a:["Join in","Record it for fun","Tell a trusted adult and support the person","Spread the story"],c:2,e:"Tell a trusted adult and show support without putting yourself in danger."},
+{w:3,d:1,q:"Your sibling is using a toy you want. What should you do?",a:["Grab it","Ask politely to take turns","Break it","Shout"],c:1,e:"Taking turns and asking politely helps everyone play fairly."},
+{w:3,d:1,q:"You notice rubbish on the classroom floor. What should you do?",a:["Walk past every time","Kick it under a table","Pick it up if safe and bin it","Add more rubbish"],c:2,e:"Keeping shared spaces clean is a helpful habit."},
+{w:3,d:2,q:"Your friend tells you a secret that someone may be in danger. What should you do?",a:["Promise never to tell","Tell a trusted adult who can help","Post it online","Laugh about it"],c:1,e:"Safety is more important than keeping a secret about danger. Tell a trusted adult."},
+{w:3,d:2,q:"Two friends disagree about a game. What is a fair way to solve it?",a:["Listen to both sides and agree on turns","Let the loudest person win","Stop speaking forever","Hide the game"],c:0,e:"Listening and taking turns helps solve disagreements fairly."},
+{w:3,d:2,q:"You receive a gift that is not what you hoped for. What should you do?",a:["Complain loudly","Say thank you for the thought","Throw it away in front of them","Demand another gift"],c:1,e:"Show appreciation for the person's kindness and effort."},
+{w:3,d:2,q:"A new pupil joins your class and does not know anyone. What could you do?",a:["Leave them out","Welcome them and show them around","Tell them to go away","Make jokes about them"],c:1,e:"Welcoming someone helps them feel safe and included."},
+{w:3,d:2,q:"You promised to help tidy up but now want to play. What should you do?",a:["Pretend you forgot","Keep your promise, then play","Blame someone else","Run away"],c:1,e:"Keeping promises shows responsibility and trustworthiness."}
+];
+// Eight exclusive boss questions; never included in normal levels.
+const bossBank=[
+{q:"Which Prophet was swallowed by a great fish?",a:["Nabi Yunus","Nabi Adam","Nabi Isa","Nabi Harun"],c:0,e:"Nabi Yunus (peace be upon him) was swallowed by a great fish."},
+{q:"What is the name of the night journey of Prophet Muhammad (peace be upon him)?",a:["Hijrah","Isra' and Mi'raj","Badr","Hajj"],c:1,e:"Isra' and Mi'raj refers to the miraculous night journey and ascension."},
+{q:"In Pokémon, which type is strong against Water-type Pokémon?",a:["Fire","Ground","Electric","Ice"],c:2,e:"Electric-type moves are super effective against Water-type Pokémon."},
+{q:"In Minecraft, which dimension is home to the Ender Dragon?",a:["The Nether","The End","The Overworld","The Deep Dark"],c:1,e:"The End is the dimension where the Ender Dragon is found."},
+{q:"Which gas makes up most of Earth's atmosphere?",a:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],c:2,e:"Nitrogen makes up about 78% of Earth's atmosphere."},
+{q:"What is the name of the force that pulls objects towards Earth?",a:["Magnetism","Gravity","Friction","Electricity"],c:1,e:"Gravity attracts objects towards the Earth."},
+{q:"If you see someone being left out, which action shows empathy?",a:["Imagine how they feel and include them","Tell them to stop being sad","Ignore them","Say it is their problem"],c:0,e:"Empathy means trying to understand how another person feels."},
+{q:"What should you do before sharing a photo of a friend online?",a:["Share it quickly","Ask their permission","Add their full name and school","Send it to everyone"],c:1,e:"Always ask permission before sharing someone else's photo."}
+];
+const $=id=>document.getElementById(id);
+let player="Guest",hero="🧑‍🚀",sound=true,state={points:0,stars:0,completed:[],bossDone:false},current={level:0,questions:[],index:0,correct:0,earned:0,isBoss:false};
+const levels=[];for(let w=0;w<4;w++){for(let l=0;l<3;l++){let start=w*13+(l===0?0:l===1?4:8),len=l===2?5:4;levels.push({w,l,ids:Array.from({length:len},(_,i)=>start+i)});}}
+function key(){return "superQuestSave_v1_"+player.toLowerCase().replace(/[^a-z0-9]/g,"_")}
+function save(){try{localStorage.setItem(key(),JSON.stringify({hero,state}))}catch(e){}}
+function load(name){player=name;try{let d=JSON.parse(localStorage.getItem(key())||"null");if(d){hero=d.hero||hero;state=d.state||state;return true}}catch(e){}return false}
+function show(id){["welcome","map","game","result","bossIntro","victory"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function beep(freq=600,dur=.09){if(!sound)return;try{let C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=freq;g.gain.value=.04;o.start();o.stop(c.currentTime+dur);o.onended=()=>c.close()}catch(e){}}
+function updateTop(){$("playerPill").textContent="Player: "+player;$("scorePill").textContent="🪙 "+state.points+" points"}
+function drawMap(){
+ updateTop();$("heroFace").textContent=hero;$("hello").textContent="Welcome, "+player+"!";
+ $("mapPoints").textContent=state.points;$("mapStars").textContent=state.stars;$("mapBadges").textContent=state.completed.length+"/12";
+ let html="";worlds.forEach((w,wi)=>{let inside="";for(let li=0;li<3;li++){let ix=wi*3+li,done=state.completed.includes(ix),unlocked=ix===0||state.completed.includes(ix-1);inside+=`<button class="level ${done?"done":""} ${unlocked?"":"locked"}" ${unlocked?'':'disabled'} data-level="${ix}">${unlocked?"🚪":"🔒"} Level ${li+1}<span class="stars">${done?"🏅 ⭐":"☆☆☆"}</span></button>`}
+ html+=`<div class="world"><div class="emoji">${w.icon}</div><h3>${w.name}</h3><p>${w.desc}</p><div class="levels">${inside}</div></div>`});
+ $("worldList").innerHTML=html;
+ $("worldList").querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click",()=>startLevel(+b.dataset.level)));
+ let badges="";levels.forEach((lv,i)=>{let done=state.completed.includes(i);badges+=`<div class="badge ${done?"earned":"locked"}"><span class="medal">${done?"🏅":"🔒"}</span>${worlds[lv.w].badge}<br>Level ${lv.l+1}</div>`});$("badgeList").innerHTML=badges;
+ $("bossPortal").classList.toggle("hidden",state.completed.length!==12||state.bossDone);
+ $("openBoss").onclick=()=>{show("bossIntro")};
+}
+function startLevel(ix){current={level:ix,questions:levels[ix].ids.map(i=>({...bank[i]})),index:0,correct:0,earned:0,isBoss:false};shuffle(current.questions);show("game");renderQuestion()}
+function startBoss(){current={level:-1,questions:bossBank.map(q=>({...q})),index:0,correct:0,earned:0,isBoss:true};shuffle(current.questions);show("game");renderQuestion()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+function renderQuestion(){
+ let q=current.questions[current.index];$("levelTitle").textContent=current.isBoss?"FINAL BOSS · Knowledge Guardian":worlds[levels[current.level].w].name+" · Level "+(levels[current.level].l+1);
+ $("qCount").textContent="Question "+(current.index+1)+"/"+current.questions.length;$("qDifficulty").textContent=current.isBoss?"🔥 Boss challenge":(["⭐ Easy","⭐⭐ Medium","⭐⭐⭐ Challenge"][q.d]);$("qPoints").textContent="🪙 "+current.earned;
+ $("progressBar").style.width=(current.index/current.questions.length*100)+"%";$("questionText").textContent=q.q;$("feedback").classList.add("hidden");$("nextBtn").classList.add("hidden");
+ let opts=q.a.map((t,i)=>({t,correct:i===q.c}));shuffle(opts);$("answerList").innerHTML="";
+ opts.forEach(o=>{let b=document.createElement("button");b.className="answer";b.textContent=o.t;b.addEventListener("click",()=>answer(b,o.correct,q,opts));$("answerList").appendChild(b)});
+}
+function answer(button,correct,q,opts){
+ if($("answerList").dataset.done==="yes")return;$("answerList").dataset.done="yes";
+ [...$("answerList").children].forEach((b,i)=>{b.disabled=true;if(opts[i].correct)b.classList.add("correct")});
+ if(correct){current.correct++;current.earned+=10;state.points+=10;state.stars++;beep(850)}else{button.classList.add("wrong");beep(220)}
+ $("qPoints").textContent="🪙 "+current.earned;$("feedback").textContent=(correct?"Correct! ⭐ ":"Not quite. The correct answer is highlighted. ")+q.e;$("feedback").classList.remove("hidden");$("nextBtn").classList.remove("hidden");$("answerList").dataset.done="no";$("nextBtn").textContent=current.index===current.questions.length-1?"See results →":"Next question →";save();updateTop();
+}
+$("nextBtn").onclick=()=>{current.index++;if(current.index<current.questions.length)renderQuestion();else finish()};
+function finish(){
+ $("progressBar").style.width="100%";
+ if(current.isBoss){state.bossDone=true;state.points+=100;state.stars+=5;save();$("resultTitle").textContent="Guardian defeated!";$("resultText").textContent="Amazing, "+player+"! You completed the exclusive final boss challenge."; $("resultBadge").textContent="👑 Knowledge Champion";$("earnedPoints").textContent=current.earned+100;$("earnedStars").textContent="5 bonus";$("earnedCorrect").textContent=current.correct+"/8";$("resultFace").textContent="👑"+hero; $("retryBtn").classList.add("hidden");$("resultMap").textContent="See my kingdom";$("resultMap").onclick=()=>{show("map");drawMap();$("victoryText").textContent="You earned the title Knowledge Champion!";show("victory")};show("result");return}
+ let ix=current.level,first=!state.completed.includes(ix);if(first)state.completed.push(ix);let stars=current.correct===current.questions.length?3:current.correct>=Math.ceil(current.questions.length*.6)?2:1;if(first){state.stars+=stars;state.points+=stars*5}
+ save();$("resultTitle").textContent=first?"Level complete!":"Level replayed!";
+ $("resultText").textContent="Well done, "+player+"! You answered "+current.correct+" out of "+current.questions.length+" correctly.";
+ $("resultBadge").textContent="🏅 "+worlds[levels[ix].w].badge+" · Level "+(levels[ix].l+1);
+ $("earnedPoints").textContent=current.earned+(first?stars*5:0);$("earnedStars").textContent=stars;$("earnedCorrect").textContent=current.correct+"/"+current.questions.length;
+ $("resultFace").textContent=hero;$("retryBtn").classList.remove("hidden");$("resultMap").textContent="Back to map";$("resultMap").onclick=()=>{show("map");drawMap()};show("result");
+}
+$("retryBtn").onclick=()=>startLevel(current.level);
+$("resultMap").onclick=()=>{show("map");drawMap()};
+$("backMap").onclick=()=>{show("map");drawMap()};
+$("bossStart").onclick=startBoss;
+$("victoryMap").onclick=()=>{show("map");drawMap()};
+$("startBtn").onclick=()=>{let n=$("playerName").value.trim();if(!n){$("playerName").focus();$("playerName").placeholder="Please enter your name first!";return}player=n;load(player);hero=document.querySelector(".char.selected").dataset.char;save();show("map");drawMap()};
+$("continueBtn").onclick=()=>{let n=$("playerName").value.trim();if(!n){alert("Enter the same player name to find their saved game.");return}if(!load(n)){alert("No saved game found for that name. Tap Start Adventure instead.");return}document.querySelectorAll(".char").forEach(b=>b.classList.toggle("selected",b.dataset.char===hero));show("map");drawMap()};
+$("characterChoices").querySelectorAll(".char").forEach(b=>b.onclick=()=>{document.querySelectorAll(".char").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");hero=b.dataset.char});
+$("changePlayer").onclick=()=>{show("welcome");$("playerName").value="";$("continueBtn").classList.remove("hidden")};
+$("restartBtn").onclick=()=>{if(confirm("Restart "+player+"'s game from zero? This removes their saved points, stars and badges on this browser.")){state={points:0,stars:0,completed:[],bossDone:false};save();drawMap()}};
+$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent=sound?"🔊 Sound: On":"🔇 Sound: Off";if(sound)beep()};
+updateTop();
+</script>
+</body></html>
